@@ -191,7 +191,7 @@
   </div>
 
   <script>
-    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwbHgBn2iSNMT8Tqsnv_Nd9ks2I8vv6FRWeCJaePlYGWGviAIv1rKxcv0g324Cibe9iBg/exec";
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxwaM_cs1B35Qmyg6ah8JL7NnoW-XxeFYHnZrbNOUOh2DQ81zMOexe97Oqxrzlc463YLw/exec";
     const WA_NUMBER = "201500192469";
 
     const form = document.getElementById("orderForm");
@@ -270,10 +270,9 @@
           body: JSON.stringify(payload)
         });
 
-        const rawText = await response.text();
         let result = null;
         try {
-          result = JSON.parse(rawText);
+          result = await response.json();
         } catch (_) {
           result = null;
         }
@@ -325,14 +324,8 @@
 
       try {
         const url = `${SCRIPT_URL}?orderId=${encodeURIComponent(orderId)}`;
-        const res = await fetch(url, { redirect: "follow" });
-        const rawText = await res.text();
-        let data = null;
-        try {
-          data = JSON.parse(rawText);
-        } catch (_) {
-          throw new Error("INVALID_JSON");
-        }
+        const res = await fetch(url);
+        const data = await res.json();
 
         if (data && data.ok) {
           trackResult.className = "status ok";
@@ -346,7 +339,7 @@
         }
       } catch (err) {
         trackResult.className = "status err";
-        trackResult.textContent = "تعذر الاستعلام الآن، تأكد من نشر Apps Script بإصدار جديد وصلاحية Anyone.";
+        trackResult.textContent = "تعذر الاستعلام الآن، تأكد من اتصال الإنترنت أو حاول مرة أخرى.";
       } finally {
         trackBtn.disabled = false;
         trackBtn.textContent = "استعلام";
