@@ -90,6 +90,19 @@
       padding-bottom: 10px;
     }
 
+    .wa-notice {
+      margin-bottom: 18px;
+      padding: 13px 16px;
+      border-radius: 12px;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1.5px solid #f59e0b;
+      color: #fde68a;
+      font-size: 1.03rem;
+      font-weight: 700;
+      line-height: 1.6;
+      text-align: center;
+    }
+
     .grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -250,6 +263,9 @@
 
     <section class="card">
       <h2>بيانات الطلب</h2>
+      <div class="wa-notice" role="note">
+        سوف يتم إرسال البحث على رقم الواتساب الذي تدخله، لذلك أدخل رقم واتساب صحيح.
+      </div>
       <form id="orderForm" novalidate>
         <div class="grid">
           <div class="full">
