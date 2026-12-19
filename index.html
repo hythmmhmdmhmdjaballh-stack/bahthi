@@ -6,54 +6,61 @@
   <title>بحثي - طلب بحث جامعي</title>
   <style>
     :root {
-      --bg: #0f172a;
-      --card: #111827;
-      --surface: #1e293b;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #2563eb;
-      --accent-hover: #1d4ed8;
-      --border: #334155;
-      --ok-bg: rgba(16, 185, 129, 0.14);
-      --ok-border: #10b981;
-      --ok-text: #6ee7b7;
-      --err-bg: rgba(239, 68, 68, 0.16);
-      --err-border: #ef4444;
-      --err-text: #fca5a5;
+      --bg: #14090c;
+      --card: #1f0e13;
+      --surface: #2d151c;
+      --text: #fff7f7;
+      --muted: #d6b6be;
+      --accent: #dc2626;
+      --accent-hover: #b91c1c;
+      --whatsapp: #16a34a;
+      --whatsapp-hover: #15803d;
+      --border: #52232f;
+      --ok-bg: rgba(22, 163, 74, 0.16);
+      --ok-border: #22c55e;
+      --ok-text: #86efac;
+      --err-bg: rgba(220, 38, 38, 0.2);
+      --err-border: #f87171;
+      --err-text: #fecaca;
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body {
       margin: 0;
       font-family: "Segoe UI", Tahoma, Arial, sans-serif;
-      background: linear-gradient(180deg, #0b1120 0%, var(--bg) 100%);
+      background: radial-gradient(circle at top, #2c0e16 0%, var(--bg) 65%);
       color: var(--text);
       min-height: 100vh;
       padding: 24px 14px 48px;
     }
 
-    .container {
-      max-width: 780px;
-      margin: 0 auto;
-    }
+    .container { max-width: 800px; margin: 0 auto; }
 
     .header {
-      text-align: center;
-      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      text-align: right;
+      margin-bottom: 22px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 20px;
     }
 
-    .header h1 {
-      margin: 0 0 8px;
-      font-size: 2rem;
+    .header img {
+      width: 64px;
+      height: 64px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 1px solid var(--accent);
+      background: var(--surface);
     }
 
-    .header p {
-      margin: 0;
-      color: var(--muted);
-    }
+    .header h1 { margin: 0 0 4px; font-size: 1.8rem; color: #ff6b6b; }
+    .header p { margin: 0; color: var(--muted); }
 
     .card {
       background: var(--card);
@@ -61,14 +68,15 @@
       border-radius: 16px;
       padding: 22px;
       margin-bottom: 20px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.35);
     }
 
     .card h2 {
       margin: 0 0 16px;
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       border-bottom: 1px solid var(--border);
       padding-bottom: 10px;
+      color: #fca5a5;
     }
 
     .grid {
@@ -77,24 +85,12 @@
       gap: 14px;
     }
 
-    .full {
-      grid-column: 1 / -1;
-    }
+    .full { grid-column: 1 / -1; }
 
-    label {
-      display: block;
-      margin-bottom: 6px;
-      font-size: 0.95rem;
-      color: #e2e8f0;
-    }
+    label { display: block; margin-bottom: 6px; font-size: 0.95rem; }
+    .req { color: #f87171; margin-right: 4px; }
 
-    .req {
-      color: #f87171;
-      margin-right: 4px;
-    }
-
-    input,
-    textarea {
+    input, textarea {
       width: 100%;
       padding: 11px 13px;
       border-radius: 10px;
@@ -105,48 +101,40 @@
       outline: none;
     }
 
-    input:focus,
-    textarea:focus {
+    input:focus, textarea:focus {
       border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.25);
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.25);
     }
 
-    textarea {
-      min-height: 95px;
-      resize: vertical;
-    }
+    textarea { min-height: 92px; resize: vertical; }
+    input[type="file"] { padding: 9px; }
 
-    input[type="file"] {
-      padding: 9px;
-    }
+    .hint { margin-top: 6px; font-size: 0.85rem; color: var(--muted); }
 
-    .hint {
-      margin-top: 6px;
-      font-size: 0.85rem;
-      color: var(--muted);
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 16px;
     }
 
     .btn {
       width: 100%;
-      margin-top: 16px;
-      padding: 13px 18px;
+      padding: 13px 16px;
       border: none;
       border-radius: 11px;
       background: var(--accent);
       color: #fff;
-      font-size: 1.05rem;
+      font-size: 1rem;
       font-weight: 700;
       cursor: pointer;
     }
 
-    .btn:hover:not(:disabled) {
-      background: var(--accent-hover);
-    }
+    .btn:hover:not(:disabled) { background: var(--accent-hover); }
+    .btn:disabled { opacity: 0.65; cursor: not-allowed; }
 
-    .btn:disabled {
-      opacity: 0.65;
-      cursor: not-allowed;
-    }
+    .btn-wa { background: var(--whatsapp); }
+    .btn-wa:hover:not(:disabled) { background: var(--whatsapp-hover); }
 
     .status {
       margin-top: 14px;
@@ -158,47 +146,26 @@
       word-break: break-word;
     }
 
-    .status.ok {
-      display: block;
-      background: var(--ok-bg);
-      border-color: var(--ok-border);
-      color: var(--ok-text);
-    }
+    .status.ok { display: block; background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); }
+    .status.err { display: block; background: var(--err-bg); border-color: var(--err-border); color: var(--err-text); }
 
-    .status.err {
-      display: block;
-      background: var(--err-bg);
-      border-color: var(--err-border);
-      color: var(--err-text);
-    }
-
-    .lookup-row {
-      display: flex;
-      gap: 10px;
-    }
-
-    .lookup-row .btn {
-      width: auto;
-      margin-top: 0;
-      white-space: nowrap;
-    }
+    .lookup-row { display: flex; gap: 10px; }
+    .lookup-row .btn { width: auto; white-space: nowrap; }
 
     @media (max-width: 640px) {
-      .grid {
-        grid-template-columns: 1fr;
-      }
-
-      .lookup-row {
-        flex-direction: column;
-      }
+      .grid, .actions { grid-template-columns: 1fr; }
+      .lookup-row { flex-direction: column; }
     }
   </style>
 </head>
 <body>
   <div class="container">
     <header class="header">
-      <h1>بحثي</h1>
-      <p>تقديم طلب بحث جامعي ومتابعة حالة الطلب</p>
+      <img id="brandLogo" alt="شعار بحثي" onerror="this.style.display='none'" />
+      <div>
+        <h1>بحثي</h1>
+        <p>تقديم طلب بحث جامعي ومتابعة حالة الطلب</p>
+      </div>
     </header>
 
     <section class="card">
@@ -209,50 +176,45 @@
             <label for="studentName">اسم الطالب<span class="req">*</span></label>
             <input id="studentName" name="studentName" type="text" required />
           </div>
-
           <div>
             <label for="whatsapp">رقم الواتساب<span class="req">*</span></label>
             <input id="whatsapp" name="whatsapp" type="tel" required />
           </div>
-
           <div>
             <label for="university">الجامعة<span class="req">*</span></label>
             <input id="university" name="university" type="text" required />
           </div>
-
           <div>
             <label for="faculty">الكلية<span class="req">*</span></label>
             <input id="faculty" name="faculty" type="text" required />
           </div>
-
           <div>
             <label for="course">اسم المادة / الدكتور<span class="req">*</span></label>
             <input id="course" name="course" type="text" required />
           </div>
-
           <div>
             <label for="pages">عدد الصفحات التقريبي<span class="req">*</span></label>
             <input id="pages" name="pages" type="number" min="1" required />
           </div>
-
           <div class="full">
             <label for="title">عنوان البحث<span class="req">*</span></label>
             <input id="title" name="title" type="text" required />
           </div>
-
           <div class="full">
             <label for="receiptFile">صورة وصل الدفع<span class="req">*</span></label>
             <input id="receiptFile" name="receiptFile" type="file" accept="image/*" required />
-            <div class="hint">مطلوبة — يتم ضغط الصورة تلقائياً قبل الإرسال لتسريع الرفع.</div>
+            <div class="hint">مطلوبة — يتم ضغط الصورة تلقائياً قبل الإرسال.</div>
           </div>
-
           <div class="full">
             <label for="notes">ملاحظات إضافية (اختياري)</label>
-            <textarea id="notes" name="notes" placeholder="أي تفاصيل إضافية عن التنسيق أو المراجع..."></textarea>
+            <textarea id="notes" name="notes" placeholder="أي تفاصيل إضافية..."></textarea>
           </div>
         </div>
 
-        <button id="submitBtn" class="btn" type="submit">إرسال الطلب</button>
+        <div class="actions">
+          <button id="submitBtn" class="btn" type="submit">إرسال الطلب</button>
+          <button id="whatsappBtn" class="btn btn-wa" type="button">إرسال التفاصيل على الواتساب</button>
+        </div>
         <div id="statusMsg" class="status" role="alert"></div>
       </form>
     </section>
@@ -269,11 +231,20 @@
 
   <script>
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwbHgBn2iSNMT8Tqsnv_Nd9ks2I8vv6FRWeCJaePlYGWGviAIv1rKxcv0g324Cibe9iBg/exec";
+    const SUPPORT_WHATSAPP = "201000000000";
+    const BRAND_IMAGE_PATH = "./Modern Academic Research Workspace.png";
+
+    const brandLogo = document.getElementById("brandLogo");
+    if (brandLogo) {
+      brandLogo.src = encodeURI(BRAND_IMAGE_PATH);
+    }
 
     const form = document.getElementById("orderForm");
     const submitBtn = document.getElementById("submitBtn");
+    const whatsappBtn = document.getElementById("whatsappBtn");
     const statusMsg = document.getElementById("statusMsg");
     const fileInput = document.getElementById("receiptFile");
+    let lastOrderId = "";
 
     const requiredFields = [
       { id: "studentName", label: "اسم الطالب" },
@@ -290,6 +261,27 @@
       el.innerHTML = html;
     }
 
+    function buildWhatsAppText(orderId) {
+      const lines = [
+        "طلب بحث جديد - بحثي",
+        orderId ? `رقم الطلب: ${orderId}` : "",
+        `الاسم: ${document.getElementById("studentName").value.trim()}`,
+        `واتساب الطالب: ${document.getElementById("whatsapp").value.trim()}`,
+        `الجامعة: ${document.getElementById("university").value.trim()}`,
+        `الكلية: ${document.getElementById("faculty").value.trim()}`,
+        `المادة: ${document.getElementById("course").value.trim()}`,
+        `العنوان: ${document.getElementById("title").value.trim()}`,
+        `عدد الصفحات: ${document.getElementById("pages").value.trim()}`,
+        document.getElementById("notes").value.trim() ? `ملاحظات: ${document.getElementById("notes").value.trim()}` : ""
+      ].filter(Boolean);
+      return lines.join("\n");
+    }
+
+    whatsappBtn.addEventListener("click", () => {
+      const text = encodeURIComponent(buildWhatsAppText(lastOrderId));
+      window.open(`https://wa.me/${SUPPORT_WHATSAPP}?text=${text}`, "_blank", "noopener");
+    });
+
     function readFileAsDataUrl(file) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
@@ -301,19 +293,11 @@
 
     async function prepareReceiptBase64(file) {
       const originalDataUrl = await readFileAsDataUrl(file);
-      const fallbackBase64 = originalDataUrl.includes(",")
-        ? originalDataUrl.split(",")[1]
-        : originalDataUrl;
-
-      // ضغط الصورة تلقائياً لو أمكن لتقليل حجم الـ JSON
+      const fallbackBase64 = originalDataUrl.includes(",") ? originalDataUrl.split(",")[1] : originalDataUrl;
       try {
         const img = new Image();
         img.src = originalDataUrl;
-        await new Promise((resolve, reject) => {
-          img.onload = resolve;
-          img.onerror = reject;
-        });
-
+        await new Promise((resolve, reject) => { img.onload = resolve; img.onerror = reject; });
         const maxDim = 1400;
         let { width, height } = img;
         if (width > maxDim || height > maxDim) {
@@ -321,29 +305,18 @@
           width = Math.round(width * scale);
           height = Math.round(height * scale);
         }
-
         const canvas = document.createElement("canvas");
         canvas.width = width;
         canvas.height = height;
-        const ctx = canvas.getContext("2d");
-        ctx.drawImage(img, 0, 0, width, height);
-
+        canvas.getContext("2d").drawImage(img, 0, 0, width, height);
         const compressedUrl = canvas.toDataURL("image/jpeg", 0.78);
-        const compressedBase64 = compressedUrl.includes(",")
-          ? compressedUrl.split(",")[1]
-          : fallbackBase64;
-
         return {
-          base64: compressedBase64,
+          base64: compressedUrl.includes(",") ? compressedUrl.split(",")[1] : fallbackBase64,
           type: "image/jpeg",
           name: (file.name || "receipt").replace(/\.[^.]+$/, "") + ".jpg"
         };
       } catch (_) {
-        return {
-          base64: fallbackBase64,
-          type: file.type || "image/jpeg",
-          name: file.name || "receipt.jpg"
-        };
+        return { base64: fallbackBase64, type: file.type || "image/jpeg", name: file.name || "receipt.jpg" };
       }
     }
 
@@ -354,8 +327,7 @@
 
       for (const field of requiredFields) {
         const el = document.getElementById(field.id);
-        const val = String(el ? el.value : "").trim();
-        if (!val) {
+        if (!String(el ? el.value : "").trim()) {
           showStatus(statusMsg, "err", `عذراً، هذا الحقل مطلوب: من فضلك أدخل <strong>${field.label}</strong>.`);
           el?.focus();
           return;
@@ -374,7 +346,6 @@
 
       try {
         const receipt = await prepareReceiptBase64(file);
-
         const payload = {
           studentName: document.getElementById("studentName").value.trim(),
           whatsapp: document.getElementById("whatsapp").value.trim(),
@@ -397,23 +368,15 @@
 
         const rawText = await response.text();
         let data = {};
-        try {
-          data = JSON.parse(rawText);
-        } catch (_) {
+        try { data = JSON.parse(rawText); } catch (_) {
           throw new Error("رد غير متوقع من السيرفر: " + rawText.slice(0, 200));
         }
-
         if (!response.ok || data.status !== "ok") {
           throw new Error(data.message || "فشل تسجيل الطلب من السيرفر.");
         }
 
-        const warningText = data.warning ? `<br /><small>${data.warning}</small>` : "";
-        showStatus(
-          statusMsg,
-          "ok",
-          `تم تسجيل طلبك بنجاح! رقم الطلب: <strong>${data.order_id}</strong>${warningText}`
-        );
-        form.reset();
+        lastOrderId = data.order_id || "";
+        showStatus(statusMsg, "ok", `تم تسجيل طلبك بنجاح! رقم الطلب: <strong>${lastOrderId}</strong>`);
       } catch (err) {
         const msg = err && err.message ? err.message : String(err);
         showStatus(statusMsg, "err", "سبب الفشل: " + msg);
@@ -426,15 +389,12 @@
     document.getElementById("lookupBtn").addEventListener("click", async () => {
       const orderId = document.getElementById("lookupOrderId").value.trim();
       const lookupMsg = document.getElementById("lookupMsg");
-
       if (!orderId) {
         showStatus(lookupMsg, "err", "عذراً، هذا الحقل مطلوب: أدخل رقم الطلب.");
         return;
       }
-
       try {
-        const url = `${SCRIPT_URL}?orderId=${encodeURIComponent(orderId)}`;
-        const res = await fetch(url);
+        const res = await fetch(`${SCRIPT_URL}?orderId=${encodeURIComponent(orderId)}`);
         const data = await res.json();
         if (!data.ok) {
           showStatus(lookupMsg, "err", data.message || "تعذر الاستعلام.");
@@ -443,7 +403,7 @@
         showStatus(lookupMsg, "ok", `رقم الطلب: <strong>${data.orderId}</strong> — الحالة: <strong>${data.status}</strong>`);
       } catch (err) {
         const msg = err && err.message ? err.message : String(err);
-        showStatus(lookupMsg, "err", "سبب الفشل: " + msg);
+        showStatus(lookupMsg, "err", "سبب الفشل: " + (err && err.message ? err.message : String(err)));
       }
     });
   </script>
