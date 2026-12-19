@@ -20,6 +20,14 @@
       border-radius: 14px;
       padding: 22px;
     }
+    .hero-banner {
+      width: 100%;
+      height: 140px;
+      object-fit: cover;
+      border-radius: 12px;
+      display: block;
+      margin-bottom: 14px;
+    }
     h1 { margin: 0 0 8px; font-size: 26px; }
     .sub { color: #cbd5e1; margin: 0 0 16px; line-height: 1.6; }
     .badges { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
@@ -53,7 +61,13 @@
       font-size: 14px;
     }
     textarea { min-height: 90px; resize: vertical; }
-    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+    .pay-note {
+      margin: 12px 0 4px;
+      font-size: 14px;
+      color: #fde047;
+      font-weight: bold;
+    }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
     button, a.wa-btn {
       border: 0;
       border-radius: 10px;
@@ -78,11 +92,15 @@
     }
     .ok { display: block; background: #14532d; color: #dcfce7; border: 1px solid #22c55e; }
     .err { display: block; background: #7f1d1d; color: #fee2e2; border: 1px solid #ef4444; }
-    @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
+    @media (max-width: 600px) {
+      .grid { grid-template-columns: 1fr; }
+      .hero-banner { height: 105px; }
+    }
   </style>
 </head>
 <body>
   <div class="box">
+    <img src="Modern Academic Research Workspace.png" alt="منصة بحثي للأبحاث الجامعية" class="hero-banner" />
     <h1>بحثي</h1>
     <p class="sub">اطلب بحثك الجامعي بسهولة وتنظيم بسعر ثابت 80 جنيه للبحث الواحد.</p>
 
@@ -96,7 +114,7 @@
       <strong>خطوات الدفع والتأكيد:</strong><br />
       1. حوّل <strong>80 جنيه</strong> على فودافون كاش: <strong>01091007238</strong>.<br />
       2. املأ بيانات الطلب واضغط <strong>إرسال الطلب</strong>.<br />
-      3. ابعت صورة وصل الدفع على واتساب: <strong>01500192469</strong> لتأكيد بدء التنفيذ.
+      3. ارفع صورة وصل الدفع في الحقل المخصص أسفل النموذج.
     </div>
 
     <form id="orderForm">
@@ -133,13 +151,19 @@
           <label for="notes">ملاحظات إضافية</label>
           <textarea id="notes" name="notes" placeholder="مراجع مطلوبة، تنسيق، أو موعد التسليم"></textarea>
         </div>
+        <div class="full">
+          <label for="receiptFile">صورة وصل الدفع</label>
+          <input type="file" id="receiptFile" name="receiptFile" accept="image/*" />
+        </div>
       </div>
+
+      <p class="pay-note">ما لم يتم الدفع يُعتبر الطلب لاغياً.</p>
 
       <div class="actions">
         <button type="submit" class="btn-submit" id="submitBtn">إرسال الطلب</button>
         <a id="waLink" class="wa-btn" target="_blank" rel="noopener"
            href="https://wa.me/201500192469?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%A8%D8%AD%D8%AB%D9%8A%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AA%D8%A3%D9%83%D9%8A%D8%AF%20%D8%AF%D9%81%D8%B9%2080%20%D8%AC%D9%86%D9%8A%D9%87.">
-          إرسال وصل الدفع على واتساب
+          تواصل عبر واتساب
         </a>
       </div>
     </form>
@@ -161,19 +185,38 @@
       submitBtn.disabled = true;
       submitBtn.textContent = "جاري إرسال الطلب...";
 
+      const fileInput = document.getElementById("receiptFile");
+      const file = fileInput && fileInput.files ? fileInput.files[0] : null;
+      let receiptBase64 = "";
+      let receiptName = "";
+      let receiptType = "";
+      if (file) {
+        receiptName = file.name;
+        receiptType = file.type;
+        receiptBase64 = await new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(String(reader.result || "").split(",")[1] || "");
+          reader.onerror = reject;
+          reader.readAsDataURL(file);
+        });
+      }
+
       const payload = {
         price: "80 EGP",
         vodafoneCash: "01091007238",
         confirmWhatsapp: "01500192469",
         studentName: document.getElementById("studentName").value.trim(),
         whatsapp: document.getElementById("whatsapp").value.trim(),
-        faculty: document.getElementById("faculty").value.trim(),
         university: document.getElementById("university").value.trim(),
+        faculty: document.getElementById("faculty").value.trim(),
         course: document.getElementById("course").value.trim(),
         title: document.getElementById("title").value.trim(),
         pages: document.getElementById("pages").value,
         notes: document.getElementById("notes").value.trim(),
-        createdAt: new Date().toISOString()
+        createdAt: new Date().toISOString(),
+        receiptName,
+        receiptType,
+        receiptBase64
       };
 
       const msgText =
@@ -187,7 +230,7 @@
         `الصفحات: ${payload.pages}\n` +
         `ملاحظات: ${payload.notes || "لا يوجد"}`;
 
-      waLink.href = `https://wa.me/201500192469?text=${encodeURIComponent(msgText)}`;
+      waLink.href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msgText)}`;
 
       try {
         if (!SCRIPT_URL || SCRIPT_URL.includes("REPLACE_APPS_SCRIPT_URL")) {
@@ -202,8 +245,7 @@
         });
 
         statusMsg.className = "status ok";
-        statusMsg.innerHTML = `تم إرسال طلبك بنجاح! <strong>تنبيه: الطلب يعتبر لاغياً ما لم يتم الدفع، وعند الدفع <a id="waLink" href="https://wa.me/201500192469" target="_blank" rel="noopener noreferrer" style="color:#38bdf8;text-decoration:underline;">اضغط هنا لإرسال صورة وصل الدفع (80 جنيه)</a>.</strong>`;
-          "تم إرسال طلبك بنجاح! اضغط على زر <strong>إرسال وصل الدفع على واتساب</strong> لإرفاق صورة التحويل (80 جنيه على 01091007238).";
+        statusMsg.innerHTML = "تم الإرسال بنجاح، الاستلام خلال 24 ساعة على رقم الواتساب الذي أدخلته.";
       } catch (err) {
         statusMsg.className = "status err";
         statusMsg.innerHTML =
