@@ -190,7 +190,7 @@
       waLink.href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msgText)}`;
 
       try {
-        if (!SCRIPT_URL || SCRIPT_URL.includes("https://script.google.com/macros/s/AKfycbxwaM_cs1B35Qmyg6ah8JL7NnoW-XxeFYHnZrbNOUOh2DQ81zMOexe97Oqxrzlc463YLw/exec")) {
+        if (!SCRIPT_URL || SCRIPT_URL.includes("REPLACE_APPS_SCRIPT_URL")) {
           throw new Error("MISSING_SCRIPT_URL");
         }
 
