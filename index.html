@@ -29,6 +29,7 @@
       margin-bottom: 14px;
     }
     h1 { margin: 0 0 8px; font-size: 26px; }
+    h2 { margin: 0 0 8px; font-size: 19px; }
     .sub { color: #cbd5e1; margin: 0 0 16px; line-height: 1.6; }
     .badges { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
     .badge {
@@ -82,13 +83,17 @@
     }
     .btn-submit { background: #2563eb; color: #fff; flex: 1; min-width: 200px; }
     .btn-wa { background: #16a34a; color: #fff; }
+    .divider { border: 0; border-top: 1px solid #334155; margin: 24px 0; }
+    .track-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .track-row input { flex: 1; min-width: 200px; }
+    .track-row button { flex: 0 0 auto; }
     .status {
       margin-top: 14px;
       padding: 12px;
       border-radius: 8px;
       display: none;
       font-size: 14px;
-      line-height: 1.6;
+      line-height: 1.7;
     }
     .ok { display: block; background: #14532d; color: #dcfce7; border: 1px solid #22c55e; }
     .err { display: block; background: #7f1d1d; color: #fee2e2; border: 1px solid #ef4444; }
@@ -169,6 +174,20 @@
     </form>
 
     <div id="statusMsg" class="status"></div>
+
+    <hr class="divider" />
+
+    <section aria-labelledby="trackHeading">
+      <h2 id="trackHeading">متابعة حالة الطلب</h2>
+      <p class="sub" style="margin-bottom:10px;">
+        اكتب رقم الطلب اللي استلمته بعد الإرسال (مثال: REQ-123456) عشان تعرف هل تم تنفيذ الطلب ولا لأ.
+      </p>
+      <div class="track-row">
+        <input id="trackInput" placeholder="مثال: REQ-123456" autocomplete="off" />
+        <button type="button" id="trackBtn" class="btn-submit">استعلام</button>
+      </div>
+      <div id="trackResult" class="status"></div>
+    </section>
   </div>
 
   <script>
@@ -180,16 +199,24 @@
     const submitBtn = document.getElementById("submitBtn");
     const waLink = document.getElementById("waLink");
 
+    const trackBtn = document.getElementById("trackBtn");
+    const trackInput = document.getElementById("trackInput");
+    const trackResult = document.getElementById("trackResult");
+
+    // 1) كود استقبال وإرسال الطلب
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
       submitBtn.disabled = true;
       submitBtn.textContent = "جاري إرسال الطلب...";
+      statusMsg.className = "status";
+      statusMsg.innerHTML = "";
 
       const fileInput = document.getElementById("receiptFile");
       const file = fileInput && fileInput.files ? fileInput.files[0] : null;
       let receiptBase64 = "";
       let receiptName = "";
       let receiptType = "";
+
       if (file) {
         receiptName = file.name;
         receiptType = file.type;
@@ -237,22 +264,85 @@
           throw new Error("MISSING_SCRIPT_URL");
         }
 
-        await fetch(SCRIPT_URL, {
+        const response = await fetch(SCRIPT_URL, {
           method: "POST",
-          mode: "no-cors",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify(payload)
         });
 
+        let result = null;
+        try {
+          result = await response.json();
+        } catch (_) {
+          result = null;
+        }
+
+        if (result && result.status === "error") {
+          throw new Error(result.message || "SERVER_ERROR");
+        }
+
+        const orderId = (result && (result.order_id || result.orderId)) || "";
         statusMsg.className = "status ok";
-        statusMsg.innerHTML = "تم الإرسال بنجاح، الاستلام خلال 24 ساعة على رقم الواتساب الذي أدخلته.";
+
+        if (orderId) {
+          trackInput.value = orderId;
+          statusMsg.innerHTML =
+            `<strong>تم إرسال الطلب بنجاح!</strong><br />` +
+            `رقم الطلب: <strong>${orderId}</strong><br />` +
+            `تنبيه: احتفظ برقم الطلب ده كويس، لأن ده الرقم اللي هتعمل بيه استعلام بعد كده عشان تعرف هل تم تنفيذ الطلب ولا لأ.`;
+        } else {
+          statusMsg.innerHTML =
+            `<strong>تم إرسال الطلب بنجاح!</strong><br />` +
+            `الاستلام خلال 24 ساعة على رقم الواتساب الذي أدخلته.<br />` +
+            `تنبيه: احتفظ برقم الطلب (REQ-...) عشان تستعلم بيه عن حالة التنفيذ من خانة المتابعة بالأسفل.`;
+        }
+
+        form.reset();
       } catch (err) {
         statusMsg.className = "status err";
         statusMsg.innerHTML =
-          "تعذر إرسال الطلب إلى Google Sheets لأن رابط السكريبت غير مضاف بعد. يمكنك إرسال التفاصيل مباشرة عبر زر واتساب.";
+          "تعذر إرسال الطلب إلى Google Sheets. يمكنك إرسال التفاصيل مباشرة عبر زر واتساب.";
       } finally {
         submitBtn.disabled = false;
         submitBtn.textContent = "إرسال الطلب";
+      }
+    });
+
+    // 2) كود الاستعلام عن حالة الطلب
+    trackBtn.addEventListener("click", async () => {
+      const orderId = trackInput.value.trim().toUpperCase();
+      if (!orderId) {
+        trackResult.className = "status err";
+        trackResult.textContent = "من فضلك أدخل رقم الطلب أولاً.";
+        return;
+      }
+
+      trackBtn.disabled = true;
+      trackBtn.textContent = "جاري البحث...";
+      trackResult.className = "status";
+      trackResult.textContent = "";
+
+      try {
+        const url = `${SCRIPT_URL}?orderId=${encodeURIComponent(orderId)}`;
+        const res = await fetch(url);
+        const data = await res.json();
+
+        if (data && data.ok) {
+          trackResult.className = "status ok";
+          trackResult.innerHTML =
+            `رقم الطلب: <strong>${data.orderId}</strong><br />` +
+            `الحالة الحالية: <strong>${data.status}</strong>`;
+        } else {
+          trackResult.className = "status err";
+          trackResult.textContent =
+            (data && data.message) || "رقم الطلب غير موجود، تأكد من الرقم وحاول مرة أخرى.";
+        }
+      } catch (err) {
+        trackResult.className = "status err";
+        trackResult.textContent = "تعذر الاستعلام الآن، تأكد من اتصال الإنترنت أو حاول مرة أخرى.";
+      } finally {
+        trackBtn.disabled = false;
+        trackBtn.textContent = "استعلام";
       }
     });
   </script>
