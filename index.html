@@ -113,6 +113,7 @@
     }
 
     input,
+    select,
     textarea {
       width: 100%;
       padding: 11px 13px;
@@ -125,6 +126,7 @@
     }
 
     input:focus,
+    select:focus,
     textarea:focus {
       border-color: var(--accent);
       box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.25);
@@ -250,6 +252,15 @@
       <h2>بيانات الطلب</h2>
       <form id="orderForm" novalidate>
         <div class="grid">
+          <div class="full">
+            <label for="language">لغة البحث<span class="req">*</span></label>
+            <select id="language" name="language" required>
+              <option value="" disabled selected>اختر اللغة</option>
+              <option value="اللغة العربية">اللغة العربية</option>
+              <option value="اللغة الإنجليزية">اللغة الإنجليزية</option>
+            </select>
+          </div>
+
           <div>
             <label for="studentName">اسم الطالب<span class="req">*</span></label>
             <input id="studentName" name="studentName" type="text" required />
@@ -316,7 +327,7 @@
   </div>
 
   <script>
-    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwbHgBn2iSNMT8Tqsnv_Nd9ks2I8vv6FRWeCJaePlYGWGviAIv1rKxcv0g324Cibe9iBg/exec";
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz6Sbxql3TAgP14qoT2XmUV7cTUL1TVmDYeDP4ls27QfDL561E1WJb9GckjZ3cLrtUG9Q/exec";
     const SUPPORT_WHATSAPP = "201000000000"; // ضع رقم الواتساب المستقبِل بالصيغة الدولية
     const BRAND_IMAGE_PATH = "./Modern Academic Research Workspace.png";
 
@@ -333,6 +344,7 @@
     let lastOrderId = "";
 
     const requiredFields = [
+      { id: "language", label: "لغة البحث" },
       { id: "studentName", label: "اسم الطالب" },
       { id: "whatsapp", label: "رقم الواتساب" },
       { id: "university", label: "الجامعة" },
@@ -351,6 +363,7 @@
       const lines = [
         "طلب بحث جديد - بحثي",
         orderId ? `رقم الطلب: ${orderId}` : "",
+        `اللغة: ${document.getElementById("language").value}`,
         `الاسم: ${document.getElementById("studentName").value.trim()}`,
         `واتساب الطالب: ${document.getElementById("whatsapp").value.trim()}`,
         `الجامعة: ${document.getElementById("university").value.trim()}`,
@@ -448,6 +461,7 @@
       try {
         const receipt = await prepareReceiptBase64(file);
         const payload = {
+          language: document.getElementById("language").value,
           studentName: document.getElementById("studentName").value.trim(),
           whatsapp: document.getElementById("whatsapp").value.trim(),
           university: document.getElementById("university").value.trim(),
