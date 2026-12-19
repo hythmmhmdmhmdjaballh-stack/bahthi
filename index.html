@@ -202,7 +202,7 @@
         });
 
         statusMsg.className = "status ok";
-        statusMsg.innerHTML =
+        statusMsg.innerHTML = `تم إرسال طلبك بنجاح! <strong>تنبيه: الطلب يعتبر لاغياً ما لم يتم الدفع، وعند الدفع <a id="waLink" href="https://wa.me/201500192469" target="_blank" rel="noopener noreferrer" style="color:#38bdf8;text-decoration:underline;">اضغط هنا لإرسال صورة وصل الدفع (80 جنيه)</a>.</strong>`;
           "تم إرسال طلبك بنجاح! اضغط على زر <strong>إرسال وصل الدفع على واتساب</strong> لإرفاق صورة التحويل (80 جنيه على 01091007238).";
       } catch (err) {
         statusMsg.className = "status err";
