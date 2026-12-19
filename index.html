@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>بحثي - طلب بحث جامعي</title>
+  <style>
+    * { box-sizing: border-box; font-family: Tahoma, Arial, sans-serif; }
+    body {
+      margin: 0;
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 24px 14px;
+    }
+    .box {
+      max-width: 680px;
+      margin: 0 auto;
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 14px;
+      padding: 22px;
+    }
+    h1 { margin: 0 0 8px; font-size: 26px; }
+    .sub { color: #cbd5e1; margin: 0 0 16px; line-height: 1.6; }
+    .badges { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+    .badge {
+      background: #0f172a;
+      border: 1px solid #475569;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+    .pay-box {
+      background: #33290f;
+      border: 1px solid #eab308;
+      color: #fef08a;
+      padding: 14px;
+      border-radius: 10px;
+      margin-bottom: 18px;
+      line-height: 1.8;
+      font-size: 14px;
+    }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .full { grid-column: 1 / -1; }
+    label { display: block; margin-bottom: 6px; font-size: 14px; color: #e2e8f0; }
+    input, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid #475569;
+      background: #0f172a;
+      color: #fff;
+      font-size: 14px;
+    }
+    textarea { min-height: 90px; resize: vertical; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+    button, a.wa-btn {
+      border: 0;
+      border-radius: 10px;
+      padding: 12px 18px;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .btn-submit { background: #2563eb; color: #fff; flex: 1; min-width: 200px; }
+    .btn-wa { background: #16a34a; color: #fff; }
+    .status {
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 8px;
+      display: none;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+    .ok { display: block; background: #14532d; color: #dcfce7; border: 1px solid #22c55e; }
+    .err { display: block; background: #7f1d1d; color: #fee2e2; border: 1px solid #ef4444; }
+    @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>بحثي</h1>
+    <p class="sub">اطلب بحثك الجامعي بسهولة وتنظيم بسعر ثابت 80 جنيه للبحث الواحد.</p>
+
+    <div class="badges">
+      <div class="badge">السعر الثابت: 80 جنيه</div>
+      <div class="badge">فودافون كاش: 01091007238</div>
+      <div class="badge">واتساب التأكيد: 01500192469</div>
+    </div>
+
+    <div class="pay-box">
+      <strong>خطوات الدفع والتأكيد:</strong><br />
+      1. حوّل <strong>80 جنيه</strong> على فودافون كاش: <strong>01091007238</strong>.<br />
+      2. املأ بيانات الطلب واضغط <strong>إرسال الطلب</strong>.<br />
+      3. ابعت صورة وصل الدفع على واتساب: <strong>01500192469</strong> لتأكيد بدء التنفيذ.
+    </div>
+
+    <form id="orderForm">
+      <div class="grid">
+        <div>
+          <label for="studentName">اسم الطالب *</label>
+          <input id="studentName" name="studentName" required placeholder="مثال: محمد هيثم" />
+        </div>
+        <div>
+          <label for="whatsapp">رقم الواتساب *</label>
+          <input id="whatsapp" name="whatsapp" required placeholder="01xxxxxxxxx" />
+        </div>
+        <div>
+          <label for="faculty">الكلية *</label>
+          <input id="faculty" name="faculty" required placeholder="اكتب اسم الكلية" />
+        </div>
+        <div>
+          <label for="university">الجامعة *</label>
+          <input id="university" name="university" required placeholder="اكتب اسم الجامعة" />
+        </div>
+        <div>
+          <label for="course">اسم المادة / الدكتور</label>
+          <input id="course" name="course" placeholder="مثال: الأدب العربي" />
+        </div>
+        <div>
+          <label for="pages">عدد الصفحات التقريبي *</label>
+          <input id="pages" name="pages" type="number" min="1" value="15" required />
+        </div>
+        <div class="full">
+          <label for="title">عنوان البحث *</label>
+          <input id="title" name="title" required placeholder="اكتب عنوان البحث" />
+        </div>
+        <div class="full">
+          <label for="notes">ملاحظات إضافية</label>
+          <textarea id="notes" name="notes" placeholder="مراجع مطلوبة، تنسيق، أو موعد التسليم"></textarea>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="submit" class="btn-submit" id="submitBtn">إرسال الطلب</button>
+        <a id="waLink" class="wa-btn" target="_blank" rel="noopener"
+           href="https://wa.me/201500192469?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%A8%D8%AD%D8%AB%D9%8A%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AA%D8%A3%D9%83%D9%8A%D8%AF%20%D8%AF%D9%81%D8%B9%2080%20%D8%AC%D9%86%D9%8A%D9%87.">
+          إرسال وصل الدفع على واتساب
+        </a>
+      </div>
+    </form>
+
+    <div id="statusMsg" class="status"></div>
+  </div>
+
+  <script>
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxwaM_cs1B35Qmyg6ah8JL7NnoW-XxeFYHnZrbNOUOh2DQ81zMOexe97Oqxrzlc463YLw/exec";
+    const WA_NUMBER = "201500192469";
+
+    const form = document.getElementById("orderForm");
+    const statusMsg = document.getElementById("statusMsg");
+    const submitBtn = document.getElementById("submitBtn");
+    const waLink = document.getElementById("waLink");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      submitBtn.disabled = true;
+      submitBtn.textContent = "جاري إرسال الطلب...";
+
+      const payload = {
+        price: "80 EGP",
+        vodafoneCash: "01091007238",
+        confirmWhatsapp: "01500192469",
+        studentName: document.getElementById("studentName").value.trim(),
+        whatsapp: document.getElementById("whatsapp").value.trim(),
+        faculty: document.getElementById("faculty").value.trim(),
+        university: document.getElementById("university").value.trim(),
+        course: document.getElementById("course").value.trim(),
+        title: document.getElementById("title").value.trim(),
+        pages: document.getElementById("pages").value,
+        notes: document.getElementById("notes").value.trim(),
+        createdAt: new Date().toISOString()
+      };
+
+      const msgText =
+        `طلب بحث جديد (80 جنيه)\n` +
+        `الاسم: ${payload.studentName}\n` +
+        `واتساب الطالب: ${payload.whatsapp}\n` +
+        `الكلية: ${payload.faculty}\n` +
+        `الجامعة: ${payload.university}\n` +
+        `المادة: ${payload.course}\n` +
+        `العنوان: ${payload.title}\n` +
+        `الصفحات: ${payload.pages}\n` +
+        `ملاحظات: ${payload.notes || "لا يوجد"}`;
+
+      waLink.href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msgText)}`;
+
+      try {
+        if (!SCRIPT_URL || SCRIPT_URL.includes("https://script.google.com/macros/s/AKfycbxwaM_cs1B35Qmyg6ah8JL7NnoW-XxeFYHnZrbNOUOh2DQ81zMOexe97Oqxrzlc463YLw/exec")) {
+          throw new Error("MISSING_SCRIPT_URL");
+        }
+
+        await fetch(SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+
+        statusMsg.className = "status ok";
+        statusMsg.innerHTML =
+          "تم إرسال طلبك بنجاح! اضغط على زر <strong>إرسال وصل الدفع على واتساب</strong> لإرفاق صورة التحويل (80 جنيه على 01091007238).";
+      } catch (err) {
+        statusMsg.className = "status err";
+        statusMsg.innerHTML =
+          "تعذر إرسال الطلب إلى Google Sheets لأن رابط السكريبت غير مضاف بعد. يمكنك إرسال التفاصيل مباشرة عبر زر واتساب.";
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "إرسال الطلب";
+      }
+    });
+  </script>
+</body>
+</html>
