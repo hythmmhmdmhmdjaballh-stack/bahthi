@@ -270,9 +270,10 @@
           body: JSON.stringify(payload)
         });
 
+        const rawText = await response.text();
         let result = null;
         try {
-          result = await response.json();
+          result = JSON.parse(rawText);
         } catch (_) {
           result = null;
         }
@@ -324,8 +325,14 @@
 
       try {
         const url = `${SCRIPT_URL}?orderId=${encodeURIComponent(orderId)}`;
-        const res = await fetch(url);
-        const data = await res.json();
+        const res = await fetch(url, { redirect: "follow" });
+        const rawText = await res.text();
+        let data = null;
+        try {
+          data = JSON.parse(rawText);
+        } catch (_) {
+          throw new Error("INVALID_JSON");
+        }
 
         if (data && data.ok) {
           trackResult.className = "status ok";
@@ -339,7 +346,7 @@
         }
       } catch (err) {
         trackResult.className = "status err";
-        trackResult.textContent = "تعذر الاستعلام الآن، تأكد من اتصال الإنترنت أو حاول مرة أخرى.";
+        trackResult.textContent = "تعذر الاستعلام الآن، تأكد من نشر Apps Script بإصدار جديد وصلاحية Anyone.";
       } finally {
         trackBtn.disabled = false;
         trackBtn.textContent = "استعلام";
