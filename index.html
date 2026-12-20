@@ -24,7 +24,7 @@
       --err-text: #fca5a5;
     }
 
-- {
+    * {
       box-sizing: border-box;
     }
 
@@ -90,6 +90,40 @@
       padding-bottom: 10px;
     }
 
+    /* صندوق فودافون كاش - لون زمردي/أخضر مميز قبل الرسالة الصفراء */
+    .vf-notice {
+      margin-bottom: 14px;
+      padding: 15px 18px;
+      border-radius: 12px;
+      background: rgba(16, 185, 129, 0.16);
+      border: 2px solid #10b981;
+      color: #ecfdf5;
+      font-size: 1.04rem;
+      line-height: 1.75;
+      text-align: center;
+    }
+
+    .vf-number {
+      display: inline-block;
+      margin: 4px 6px;
+      padding: 3px 12px;
+      border-radius: 8px;
+      background: rgba(5, 150, 105, 0.35);
+      border: 1px solid #34d399;
+      color: #ffffff;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      direction: ltr;
+    }
+
+    .vf-amount {
+      display: block;
+      margin-top: 6px;
+      color: #6ee7b7;
+      font-weight: 800;
+      font-size: 1.08rem;
+    }
+
     .wa-notice {
       margin-bottom: 18px;
       padding: 13px 16px;
@@ -101,6 +135,42 @@
       font-weight: 700;
       line-height: 1.6;
       text-align: center;
+    }
+
+    /* صندوق الشكاوى والأعطال في نهاية المنصة */
+    .support-footer-card {
+      margin-top: 22px;
+      padding: 18px 20px;
+      border-radius: 16px;
+      background: rgba(225, 29, 72, 0.16);
+      border: 2px solid #fb7185;
+      color: #ffe4e6;
+      text-align: center;
+      line-height: 1.8;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+    }
+
+    .support-footer-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: #fda4af;
+      margin-bottom: 6px;
+    }
+
+    .support-phone-link {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 9px 18px;
+      border-radius: 10px;
+      background: #e11d48;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 800;
+      direction: ltr;
+    }
+
+    .support-phone-link:hover {
+      background: #be123c;
     }
 
     .grid {
@@ -263,6 +333,17 @@
 
     <section class="card">
       <h2>بيانات الطلب</h2>
+
+      <div class="vf-notice" role="note">
+        <div>
+          رقم التحويل عبر <strong>فودافون كاش</strong>:
+          <span class="vf-number">01091007238</span>
+        </div>
+        <div class="vf-amount">
+          صافي المبلغ 80 جنيه — إجمالي المطلوب 80 جنيه للبحث الواحد (وكل ما يتم دفعه هو 80 جنيه).
+        </div>
+      </div>
+
       <div class="wa-notice" role="note">
         برجاء إدخال رقم واتساب صحيح لأنه سوف يتم إرسال الطلب عليه، وسوف يتم إرسال الطلب في خلال 24 ساعة على رقم الواتساب الذي أدخلته.
       </div>
@@ -340,11 +421,26 @@
       </div>
       <div id="lookupMsg" class="status" role="status"></div>
     </section>
+
+    <footer class="support-footer-card" role="contentinfo">
+      <div class="support-footer-title">الشكاوى والدعم الفني</div>
+      <div>
+        للشكوى أو الاستفسار عن أي عطل أو عند حدوث أي عطل، راسل هذا الرقم عبر واتساب:
+      </div>
+      <a
+        class="support-phone-link"
+        href="https://wa.me/201500192469"
+        target="_blank"
+        rel="noopener"
+      >
+        01500192469
+      </a>
+    </footer>
   </div>
 
   <script>
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxyySb26HbtQ_RZHgdk2s9r-LayVyn9wTH4yRjjTS9POLkXeRtKRa4OdUC2s7br7GW8YQ/exec";
-    const SUPPORT_WHATSAPP = "201000000000"; // ضع رقم الواتساب المستقبِل بالصيغة الدولية
+    const SUPPORT_WHATSAPP = "201500192469"; // رقم واتساب الشكاوى والدعم بالصيغة الدولية
     const BRAND_IMAGE_PATH = "./Modern Academic Research Workspace.png";
 
     const brandBanner = document.getElementById("brandBanner");
